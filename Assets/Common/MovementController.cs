@@ -8,7 +8,7 @@ namespace Frap
         private readonly CharacterController _controller;
 
         private const float WalkSpeed = 12f;
-        private const float ArialSpeed = 2f;
+        private const float ArialSpeed = 15f;
         private const float Gravity = -20f;
         private const float JumpHeight = 3f;
         private const float GroundDistance = 0.4f;
@@ -45,7 +45,8 @@ namespace Frap
             _controller.Move(speed * Time.deltaTime * moveDir);
 
             // JUMP VELOCITY
-            if (kb.spaceKey.wasPressedThisFrame && isGrounded)
+            //if (kb.spaceKey.wasPressedThisFrame && isGrounded)
+            if (kb.spaceKey.isPressed && isGrounded)
             {
                 velocity.y = Mathf.Sqrt(JumpHeight * -2f * Gravity);
             }
