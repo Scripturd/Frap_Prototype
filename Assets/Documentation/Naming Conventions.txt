@@ -1,0 +1,1 @@
+Manager - manages multiple instances of the same type.

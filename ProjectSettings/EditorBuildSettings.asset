@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Startup/Startup.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/MovementPrototyping/MovementPrototyping.unity
+    guid: 8472214fc9937454482361a6f307765f
+  - enabled: 1
+    path: Assets/AiPrototyping/AiPrototyping.unity
+    guid: 2643a962df1e2ec4fac38b40780c9cde
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

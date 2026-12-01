@@ -1,0 +1,3 @@
+Things should come from a single point of entry. Be careful when using Monos, the flow of dependencies might not be clear. To reward developers to use POCOs instead of Monos, a UpdateService and IUpdateService has been made. This way, a script can know when there's an update by subscribing to IUpdateService's OnUpdate event.
+
+The IUpdateService might seem reduntant, the only thing UpdateService exposes is OnUpdate right? Wrong, since it's a Mono/Component, outsiders can access its transform, gameobject and more. You have to use the interface.

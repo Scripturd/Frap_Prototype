@@ -3,53 +3,58 @@ using UnityEngine.InputSystem;
 
 namespace Frap
 {
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement
     {
-        private CharacterController Controller;
+        private readonly CharacterController _controller;
 
-        public float walkSpeed = 12f;
-        public float arialSpeed = 2f;
-        public float gravity = -20f;
-        public float jumpHeight = 3f;
+        private const float WalkSpeed = 12f;
+        private const float ArialSpeed = 2f;
+        private const float Gravity = -20f;
+        private const float JumpHeight = 3f;
+        private const float GroundDistance = 0.4f;
+        private static readonly Vector3 GroundCheckOffset = new(0, -1, 0);
 
-        public Transform groundCheck;
-        public float groundDistance = 0.4f;
-        public LayerMask groundMask;
+        private readonly LayerMask _groundMask;
 
-        Vector3 velocity;
-        bool isGrounded;
+        private Vector3 velocity;
+        private bool isGrounded;
 
-        // Start is called before the first frame update
-        void Start()
+        public PlayerMovement(
+            IUpdateService updateService, 
+            CharacterController controller,
+            LayerMask groundMask)
         {
-            Controller = GetComponent<CharacterController>();
+            _controller = controller;
+            _groundMask = groundMask;
+
+            updateService.OnUpdate += OnUpdate;
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OnUpdate()
         {
-            isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+            isGrounded = Physics.CheckSphere(_controller.transform.position + GroundCheckOffset, GroundDistance, _groundMask);
 
             var kb = Keyboard.current;
             float x = (kb.dKey.isPressed ? 1f : 0f) - (kb.aKey.isPressed ? 1f : 0f);
             float z = (kb.wKey.isPressed ? 1f : 0f) - (kb.sKey.isPressed ? 1f : 0f);
-            Vector3 moveDir = transform.right * x + transform.forward * z;
+            Vector3 moveDir = _controller.transform.right * x + _controller.transform.forward * z;
+            moveDir = moveDir.normalized;
 
             // MOVE
-            float speed = isGrounded ? walkSpeed : arialSpeed;
-            Controller.Move(moveDir * speed * Time.deltaTime);
+            float speed = isGrounded ? WalkSpeed : ArialSpeed;
+            _controller.Move(speed * Time.deltaTime * moveDir);
 
             // JUMP VELOCITY
             if (kb.spaceKey.wasPressedThisFrame && isGrounded)
             {
-                velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                velocity.y = Mathf.Sqrt(JumpHeight * -2f * Gravity);
             }
 
             // GRAVITY VELOCITY
-            velocity.y += gravity * Time.deltaTime;
+            velocity.y += Gravity * Time.deltaTime;
 
             // APPLY VELOCITY
-            Controller.Move(velocity * Time.deltaTime);
+            _controller.Move(velocity * Time.deltaTime);
 
         }
     }

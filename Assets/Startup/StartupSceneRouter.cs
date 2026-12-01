@@ -25,6 +25,7 @@ namespace Frap
             else
             {
                 Debug.LogError($"Failed to load scene '{startupScene}'.  \n You might have forgotten to add it or there might be a typo.");
+                Debug.LogError($"Go to File/Build Profiles/Scene List and ensure '{startupScene}' is there");
             }
         }
     }
