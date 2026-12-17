@@ -29,7 +29,9 @@ namespace Frap
             playerManager.AddPlayer(player.transform);
 
             GameObject enemy = Instantiate(_enemyPrefab, new Vector3(10, 1, 0), new Quaternion());
-            VisionSensor visionSensor = new(_updateService, playerManager, enemy.transform.Find("Head").transform);
+            VisionSensor visionSensor = new(playerManager, enemy.transform.Find("Head").transform);
+            ChaseState chaseState = new(enemy.GetComponent<CharacterController>());
+            StateMachine stateMachine = new(_updateService, visionSensor, chaseState);
         }
     }
 }

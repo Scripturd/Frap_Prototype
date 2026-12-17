@@ -10,17 +10,13 @@ namespace Frap
         private readonly PlayerManager _playerManager;
         private readonly Transform _head;
 
-        public IReadOnlyList<Transform> VisiblePlayers { get; private set; } = new List<Transform>();
-
-        public VisionSensor(IUpdateService updateService, PlayerManager playerManager, Transform head)
+        public VisionSensor(PlayerManager playerManager, Transform head)
         {
             _playerManager = playerManager;
             _head = head;
-
-            updateService.OnUpdate += OnUpdate;
         }
 
-        private void OnUpdate()
+        public IReadOnlyList<Transform> GetVisiblePlayers()
         {
             List<Transform> visiblePlayers = new();
             foreach (Transform playerTransform in _playerManager.Players)
@@ -38,7 +34,7 @@ namespace Frap
                     visiblePlayers.Add(playerTransform);
             }
             
-            VisiblePlayers = visiblePlayers;
+            return visiblePlayers;
         }
     }
 }
